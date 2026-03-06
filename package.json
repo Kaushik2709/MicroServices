@@ -1,0 +1,21 @@
+{
+  "name": "microservice-system",
+  "version": "1.0.0",
+  "description": "Industry-level microservice architecture with API Gateway",
+  "scripts": {
+    "install-all": "npm install && cd services/api-gateway && npm install && cd ../user-service && npm install && cd ../product-service && npm install && cd ../order-service && npm install",
+    "dev:gateway": "cd services/api-gateway && npm run dev",
+    "dev:user": "cd services/user-service && npm run dev",
+    "dev:product": "cd services/product-service && npm run dev",
+    "dev:order": "cd services/order-service && npm run dev",
+    "dev:all": "concurrently \"npm run dev:gateway\" \"npm run dev:user\" \"npm run dev:product\" \"npm run dev:order\"",
+    "prisma:generate": "cd services/user-service && npx prisma generate && cd ../product-service && npx prisma generate && cd ../order-service && npx prisma generate",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build"
+  },
+  "keywords": ["microservices", "api-gateway", "express", "prisma", "nginx"],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
