@@ -33,12 +33,12 @@ const proxyOptions = {
 };
 
 // User Service Routes
-router.use('/users/login', createProxyMiddleware({
+router.use('/auth/login', createProxyMiddleware({
   target: USER_SERVICE_URL,
   ...proxyOptions
 }));
 
-router.use('/users/register', createProxyMiddleware({
+router.use('/auth/register', createProxyMiddleware({
   target: USER_SERVICE_URL,
   ...proxyOptions
 }));

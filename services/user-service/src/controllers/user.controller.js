@@ -30,7 +30,7 @@ const getProfile = async (req, res, next) => {
       });
     }
 
-    res.json({ user });
+    res.status(201).json({ user });
   } catch (error) {
     next(error);
   }
@@ -68,7 +68,7 @@ const updateProfile = async (req, res, next) => {
       }
     });
 
-    res.json({
+    res.status(202).json({
       message: 'Profile updated successfully',
       user
     });
@@ -102,7 +102,7 @@ const getUserById = async (req, res, next) => {
       });
     }
 
-    res.json({ user });
+    res.status(200).json({ user });
   } catch (error) {
     next(error);
   }
